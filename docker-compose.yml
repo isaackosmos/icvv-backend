@@ -1,0 +1,44 @@
+services:
+  api:
+    build:
+      context: .
+      target: build
+    command: npm run start:dev
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - icvv-net
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-icvv}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-icvv}
+      POSTGRES_DB: ${DB_NAME:-icvv_app}
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-icvv}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - icvv-net
+
+volumes:
+  db-data:
+
+networks:
+  icvv-net:
+    driver: bridge
