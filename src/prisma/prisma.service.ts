@@ -4,10 +4,15 @@ import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '@prisma/client';
 
 @Injectable()
-export class PrismaService extends PrismaClient implements OnModuleInit, OnModuleDestroy {
+export class PrismaService
+  extends PrismaClient
+  implements OnModuleInit, OnModuleDestroy
+{
   constructor(configService: ConfigService) {
     super({
-      adapter: new PrismaPg({ connectionString: configService.get<string>('DATABASE_URL') }),
+      adapter: new PrismaPg({
+        connectionString: configService.get<string>('DATABASE_URL'),
+      }),
     });
   }
 

@@ -1,6 +1,38 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code when working with code in this repository.
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Commands
+
+```bash
+# dev (local, requires Postgres reachable via DATABASE_URL)
+npm run start:dev          # nest start --watch
+
+# dev (Docker, runs api + Postgres with healthcheck-gated dependency)
+docker compose up
+
+# build / prod
+npm run build               # nest build -> dist/
+npm run start:prod          # node dist/main
+
+# lint / format
+npm run lint                 # eslint --fix
+npm run format               # prettier --write src/**/*.ts test/**/*.ts
+
+# tests
+npm run test                 # jest, unit/spec files colocated under src/**/*.spec.ts
+npm run test -- users.service        # run a single spec by filename pattern
+npm run test:watch
+npm run test:cov
+npm run test:e2e             # jest --config ./test/jest-e2e.json (test/**/*.e2e-spec.ts)
+
+# prisma
+npx prisma migrate dev --name <name>   # create + apply a migration (dev)
+npx prisma generate                    # regenerate the client after schema changes
+npx prisma studio
+```
+
+Node is expected inside a Docker Alpine image (see `Dockerfile`); Prisma client generation runs at build time via `npx prisma generate`, and migrations live in `prisma/migrations/`.
 
 ## Project overview
 
@@ -126,3 +158,12 @@ Given the above, build in this order:
 2. **`members`** — profile read/update, 1:1 with `User` (or fields folded directly into `User` — decide when modeling, keep it simple).
 
 Everything else (`events`, `news`, `prayer`, `testimonials`, `kids`, `club`, `live`) follows once auth is solid, in whatever order matches product priority.
+
+## Current implementation status
+
+The sections above describe the target shape of the whole backend; only part of it exists yet. As of now:
+
+- **Built**: `prisma` (schema has just `User`; `PrismaService` uses the `@prisma/adapter-pg` driver adapter, pulling `DATABASE_URL` from `ConfigService`), `users` (service only — create/findById/findByEmail/update, password hashing via `bcryptjs`, no controller yet since profile endpoints belong to the not-yet-built `members` module), `auth` (controller + service + `JwtStrategy` + `JwtAuthGuard`, wired for `POST /auth/register`, `/login`, `/reset-password`).
+- **Not built yet**: `common/` (no `HttpExceptionFilter`, no `@CurrentUser()` decorator — `main.ts` only wires the global `ValidationPipe`, so errors currently fall back to Nest's default shape, not the standardized one documented above), `config/env.validation.ts` (env is not yet validated at startup), `members` and every module after it in the folder structure above, `LocalStrategy`/`passport-local` (login goes straight through `AuthService.login`, not a Passport local strategy).
+- `auth.service.ts#resetPassword` currently just looks up the user by email and does nothing else (no email dispatch) — treat it as a stub, not a reference implementation.
+- When adding a module from the "not built yet" list, follow the folder structure and conventions above rather than the current partial state.
