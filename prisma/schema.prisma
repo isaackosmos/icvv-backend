@@ -12,10 +12,19 @@ datasource db {
 }
 
 model User {
-  id           String   @id @default(uuid())
+  id           String    @id @default(uuid())
   name         String
-  email        String   @unique
+  email        String    @unique
   passwordHash String
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  phone        String?
+  address      String?
+  birthDate    DateTime?
+  baptismDate  DateTime?
+  ministry     String?
+  smallGroup   String?
+  role         String?
+  photo        String?
+  memberSince  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
 }
