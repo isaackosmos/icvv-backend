@@ -8,6 +8,7 @@ import { AuthModule } from './auth/auth.module';
 import { MembersModule } from './members/members.module';
 import { EventsModule } from './events/events.module';
 import { NewsModule } from './news/news.module';
+import { PrayerModule } from './prayer/prayer.module';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { NewsModule } from './news/news.module';
     MembersModule,
     EventsModule,
     NewsModule,
+    PrayerModule,
   ],
   controllers: [AppController],
   providers: [AppService],
