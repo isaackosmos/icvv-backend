@@ -10,6 +10,7 @@ import { EventsModule } from './events/events.module';
 import { NewsModule } from './news/news.module';
 import { PrayerModule } from './prayer/prayer.module';
 import { TestimonialsModule } from './testimonials/testimonials.module';
+import { KidsModule } from './kids/kids.module';
 
 @Module({
   imports: [
@@ -22,6 +23,7 @@ import { TestimonialsModule } from './testimonials/testimonials.module';
     NewsModule,
     PrayerModule,
     TestimonialsModule,
+    KidsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
