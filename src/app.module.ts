@@ -7,6 +7,7 @@ import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
 import { MembersModule } from './members/members.module';
 import { EventsModule } from './events/events.module';
+import { NewsModule } from './news/news.module';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { EventsModule } from './events/events.module';
     AuthModule,
     MembersModule,
     EventsModule,
+    NewsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
