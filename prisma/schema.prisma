@@ -97,6 +97,14 @@ model Room {
   updatedAt DateTime @updatedAt
 }
 
+model ChatMessage {
+  id        String   @id @default(uuid())
+  userId    String
+  userName  String
+  text      String
+  createdAt DateTime @default(now())
+}
+
 model Coupon {
   id          String   @id @default(uuid())
   companyName String

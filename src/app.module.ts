@@ -12,6 +12,7 @@ import { PrayerModule } from './prayer/prayer.module';
 import { TestimonialsModule } from './testimonials/testimonials.module';
 import { KidsModule } from './kids/kids.module';
 import { ClubModule } from './club/club.module';
+import { LiveModule } from './live/live.module';
 
 @Module({
   imports: [
@@ -26,6 +27,7 @@ import { ClubModule } from './club/club.module';
     TestimonialsModule,
     KidsModule,
     ClubModule,
+    LiveModule,
   ],
   controllers: [AppController],
   providers: [AppService],
